@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_ADMIN_USER_UID";
+    }
+
+    match /certificates/{certificateId} {
+      // Public users can read certificate records for verification.
+      allow get: if true;
+      allow list: if false;
+
+      // Only the one configured administrator can create, update or delete.
+      allow create: if isAdmin()
+        && request.resource.data.id == certificateId
+        && request.resource.data.status == "valid"
+        && request.resource.data.recipient is string
+        && request.resource.data.course is string
+        && request.resource.data.issuer is string;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>CertiVerify — Digital Certificate Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">CV</span><span>Certi<span class="gold">Verify</span><small>TRUSTED DIGITAL CREDENTIALS</small></span></a>
+    <nav><a href="#verify">Verify</a><a href="#about">About</a><button class="nav-admin" id="openAdmin">Admin</button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> DIGITAL CREDENTIAL AUTHENTICITY</div>
+      <h1>Recognition deserves<br><em>to be trusted.</em></h1>
+      <p>Create elegant digital certificates and verify their authenticity with a unique certificate ID or QR code.</p>
+      <div class="hero-actions"><a class="btn primary" href="#verify">Verify a certificate</a><button class="btn ghost" id="heroAdmin">Admin portal <span>↗</span></button></div>
+      <div class="hero-foot"><span>SECURE RECORDS</span><i></i><span>UNIQUE CERTIFICATE IDs</span><i></i><span>INSTANT VERIFICATION</span></div>
+    </section>
+
+    <section class="verify-section" id="verify">
+      <div class="section-kicker">PUBLIC VERIFICATION</div>
+      <div class="verify-card">
+        <div class="verify-copy"><h2>Verify a certificate</h2><p>Enter the certificate ID printed on the document, or scan its QR code.</p></div>
+        <form id="verifyForm" class="verify-form"><label for="certificateId">CERTIFICATE ID</label><div class="input-row"><input id="certificateId" placeholder="e.g. CV-2026-AB12CD" autocomplete="off" required><button class="btn primary" type="submit">Verify <span>→</span></button></div></form>
+        <div id="verifyResult" class="result hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="features" id="about">
+      <div class="section-kicker">BUILT FOR CREDIBILITY</div>
+      <h2>One platform. <em>Lasting recognition.</em></h2>
+      <div class="feature-grid">
+        <article><span class="feature-icon">✦</span><h3>Elegant certificates</h3><p>A refined black-and-gold visual identity for achievements that matter.</p></article>
+        <article><span class="feature-icon">⌁</span><h3>QR verification</h3><p>Every published certificate receives a unique verification link and QR code.</p></article>
+        <article><span class="feature-icon">✓</span><h3>Public authenticity check</h3><p>Anyone can check whether a certificate record exists and is valid.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand small-brand" href="./"><span class="brand-mark">CV</span><span>Certi<span class="gold">Verify</span></span></a><span>© <span id="year"></span> CertiVerify. Digital recognition, made verifiable.</span></footer>
+
+  <div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" id="closeAdminBackdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="closeAdmin" aria-label="Close">×</button>
+      <div class="section-kicker">RESTRICTED ACCESS</div>
+      <h2 id="adminTitle">Admin portal</h2>
+      <p class="muted" id="authHint">Sign in with the administrator account.</p>
+      <form id="loginForm" class="stack">
+        <label for="email">ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+        <label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <button class="btn primary full" type="submit">Sign in securely</button>
+      </form>
+      <div id="loginMessage" class="message" aria-live="polite"></div>
+      <section id="adminPanel" class="hidden">
+        <div class="admin-top"><div><div class="section-kicker">ADMIN WORKSPACE</div><h3>Create certificate</h3></div><button id="logoutBtn" class="btn ghost small-btn">Sign out</button></div>
+        <form id="certificateForm" class="stack">
+          <label for="recipient">RECIPIENT NAME</label><input id="recipient" maxlength="100" required placeholder="Full name">
+          <label for="course">CERTIFICATE / ACHIEVEMENT TITLE</label><input id="course" maxlength="120" required placeholder="e.g. Certificate of Excellence">
+          <label for="issuer">ISSUING ORGANISATION</label><input id="issuer" maxlength="120" required placeholder="Organisation name">
+          <div class="two-col"><div><label for="issueDate">ISSUE DATE</label><input id="issueDate" type="date" required></div><div><label for="signatory">AUTHORISED BY</label><input id="signatory" maxlength="80" placeholder="Name / designation"></div></div>
+          <label for="details">ADDITIONAL NOTE (OPTIONAL)</label><textarea id="details" maxlength="250" rows="2" placeholder="Achievement details"></textarea>
+          <button class="btn primary full" type="submit">Create & publish certificate</button>
+        </form>
+        <div id="createMessage" class="message" aria-live="polite"></div>
+        <div id="createdCertificate" class="created hidden"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
