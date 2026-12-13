@@ -1,14 +1,12 @@
-// 1) Replace every placeholder with the Firebase web app config from Firebase Console.
-// Firebase Console > Project settings > General > Your apps > SDK setup and configuration.
+
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAaDDh8NTOFpT6fO9PUy4LTnWy1lXB_V9Y",
+  authDomain: "certiverify-571d8.firebaseapp.com",
+  projectId: "certiverify-571d8",
+  storageBucket: "certiverify-571d8.firebasestorage.app",
+  messagingSenderId: "1023288804953",
+  appId: "1:1023288804953:web:3ee78fd09d5a0725f01348",
+  measurementId: "G-5763VQ401R"
 };
 
-// 2) After creating the admin user, paste that user's Authentication UID here.
-// This is a public identifier, not a password. Firestore rules also enforce this UID.
-export const ADMIN_UID = "PASTE_ADMIN_USER_UID";
+export const ADMIN_UID = "THoUgmg4grMw93W7K3kqtxNe8dm2";
