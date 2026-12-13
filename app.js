@@ -6,7 +6,6 @@ import { firebaseConfig, ADMIN_UID } from "./firebase-config.js";
 const $ = (id) => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
 $("issueDate").value = new Date().toISOString().slice(0,10);
-});
 
 let auth, db, configured = false;
 const configLooksReady = Boolean(
@@ -233,8 +232,7 @@ window.onload=()=>setTimeout(()=>window.print(),700);
 setMessage("createMessage", "Certificate saved to the verification database.");
 $("certificateForm").reset();
 $("issueDate").value = new Date().toISOString().slice(0,10);
-
-
+});
 async function verifyCertificate(id) {
   const result = $("verifyResult");
   result.className = "result";
