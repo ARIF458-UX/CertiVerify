@@ -8,8 +8,14 @@ $("year").textContent = new Date().getFullYear();
 $("issueDate").value = new Date().toISOString().slice(0,10);
 
 let auth, db, configured = false;
-const configLooksReady = firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY" &&
-  firebaseConfig.projectId !== "YOUR_PROJECT_ID" && ADMIN_UID !== "PASTE_ADMIN_USER_UID";
+const configLooksReady = Boolean(
+  firebaseConfig.apiKey &&
+  firebaseConfig.authDomain &&
+  firebaseConfig.projectId &&
+  firebaseConfig.appId &&
+  ADMIN_UID &&
+  ADMIN_UID !== "PASTE_ADMIN_USER_UID"
+);
 
 if (configLooksReady) {
   try {
