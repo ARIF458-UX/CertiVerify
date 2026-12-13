@@ -229,9 +229,13 @@ window.onload=()=>setTimeout(()=>window.print(),700);
   w.document.close();
 });
 
-setMessage("createMessage", "Certificate saved to the verification database.");
-$("certificateForm").reset();
-$("issueDate").value = new Date().toISOString().slice(0,10);
+    setMessage("createMessage", "Certificate saved to the verification database.");
+    $("certificateForm").reset();
+    $("issueDate").value = new Date().toISOString().slice(0,10);
+  } catch (err) {
+    console.error(err);
+    setMessage("createMessage", err.message, true);
+  }
 });
 async function verifyCertificate(id) {
   const result = $("verifyResult");
