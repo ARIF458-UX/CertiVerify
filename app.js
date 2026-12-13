@@ -6,6 +6,7 @@ import { firebaseConfig, ADMIN_UID } from "./firebase-config.js";
 const $ = (id) => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
 $("issueDate").value = new Date().toISOString().slice(0,10);
+});
 
 let auth, db, configured = false;
 const configLooksReady = Boolean(
